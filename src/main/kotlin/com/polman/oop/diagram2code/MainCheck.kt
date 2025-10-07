@@ -57,6 +57,29 @@ fun main() {
     println("=== BOOKS ===")
     println(b1.info())
 
+// BONUS OMG
+
+    println("\n=== NEGATIVE TESTS ===")
+    try {
+        val invalidBook = Book("B002", "", "Unknown", 1300, 1)
+    } catch (e: IllegalArgumentException) {
+        println("OK: validasi tahun & title kosong tertangkap -> ${e.message}")
+    }
+
+    try {
+        val invalidLibrarian = Librarian("L002", "Joko", "")
+    } catch (e: IllegalArgumentException) {
+        println("OK: validasi staffCode kosong tertangkap -> ${e.message}")
+    }
+
+    try {
+        val b2 = Book("B003", "Test", "Penulis", 2000, 1)
+        b2.returnOne() // langsung return tanpa dipinjam dulu
+    } catch (e: IllegalArgumentException) {
+        println("OK: proteksi over-capacity tertangkap -> ${e.message}")
+    }
+
+    
 }
 
     // Contoh pengujian (UNCOMMENT setelah TODO selesai):
